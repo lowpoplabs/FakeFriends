@@ -27,11 +27,16 @@ already includes offline residents). Three hunks against Hud 3.5.3: a
 that queues the HUD's own count redraw, and `CountActivePlayers()` adding the bot count.
 
 Hud is a paid third-party plugin and is not in this repo. To apply after a Hud update,
-from the folder holding the new `Hud.cs`:
+from the folder holding the new `Hud.cs` (any shell with git on the path; `git apply`
+works outside a repository and takes the patch as an argument, so there is no `<`
+redirection to trip PowerShell up):
 
-```bash
-patch -p1 < /path/to/FakeFriends-RustPlugin/integrations/Hud.ff.patch
+```powershell
+git apply --check C:\path	o\FakeFriends-RustPlugin\integrations\Hud.ff.patch
+git apply C:\path	o\FakeFriends-RustPlugin\integrations\Hud.ff.patch
 ```
 
-If a hunk fails, the three edits are small enough to redo by hand from the patch text.
+`--check` only reports whether every hunk fits; the second line writes the file. On
+bash the classic `patch -p1 < Hud.ff.patch` works too. If a hunk fails on a newer Hud,
+the three edits are small enough to redo by hand from the patch text.
 The HUD runs unchanged without FakeFriends loaded (the reference is null, the count adds 0).
