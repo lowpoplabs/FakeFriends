@@ -10,7 +10,7 @@ using UnityEngine.AI;
 
 namespace Oxide.Plugins
 {
-    [Info("Fake Friends", "LowPopLabs", "0.21.4")]
+    [Info("Fake Friends", "LowPopLabs", "0.21.5")]
     [Description("Persistent, player-like NPC residents for low-pop servers: recurring characters with personas, play schedules, sleeper bodies, home regions, and real deaths. Friendship not included.")]
     public class FakeFriends : RustPlugin
     {

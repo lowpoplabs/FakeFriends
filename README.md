@@ -134,13 +134,17 @@ instead of back to its own roof.
    fills the roster from the cast and begins scheduling. Residents spawn, wander and
    keep schedules with no other plugin installed.
 2. **Bases need [CopyPaste](https://umod.org/plugins/copy-paste) and a blueprint per
-   persona.** Build a small stage 1 base, aim at it and run
-   `ff.base.capture <Persona> 1`; repeat for stages 2 and 3 if you want upgrades.
-   The furniture you include decides what the persona can do: no workbench means no
-   crafting, no vending machine means no shop, no planter means no crops. Without a
-   captured stage 1 a group simply never builds (the log says so, throttled).
-3. Copy the pamphlet images that come with the release into
-   `oxide/data/FakeFriends/photos/`. They are the prints Roleplayers hand out; without
+   persona.** Install CopyPaste, then copy the `data` folder that comes with the release
+   into `oxide/` as it is: `data/FakeFriends/bases.json` is the blueprint catalogue and
+   `data/copypaste/ff_*.json` are the default stage 1–3 bases for all six personas.
+   Without a stage 1 blueprint a group never builds, and a group with no base never
+   gathers or produces either (the log says so, throttled). To use your own designs,
+   build a base, aim at it and run `ff.base.capture <Persona> <1-3>`; it replaces that
+   stage in the catalogue. The furniture you include decides what the persona can do:
+   no workbench means no crafting, no vending machine means no shop, no planter means no
+   crops.
+3. The same `data` folder carries the pamphlet images under
+   `data/FakeFriends/photos/`. They are the prints Roleplayers hand out; without
    them the prints are blank.
 4. Optionally point `SLMEndpoint` at an OpenAI-compatible chat endpoint (see
    [Optional integrations](#optional-integrations)).
@@ -352,8 +356,9 @@ leading word below. There are a lot of them; these are the ones worth knowing fi
 - `economy.json`: per-group ledgers. `economy_profiles.json`: per-persona gather, craft,
   sell, wage and career rules; tune it live. `kits.json`: the four-tier kit ladder per
   persona.
-- `bases.json`: the blueprint catalogue written by `ff.base.capture`; the captures
-  themselves are CopyPaste files under `oxide/data/copypaste/`.
+- `bases.json`: the blueprint catalogue, shipped with the release and rewritten by
+  `ff.base.capture`; the captures themselves are CopyPaste files under
+  `oxide/data/copypaste/` (`ff_<persona>_s1..s3.json` ship with the release).
 - `photos/`: JPGs stamped onto the prints Roleplayers hand out (854x480 aspect, up to
   512 KB each, up to 64 files).
 - `metrics.json`: a snapshot of population, economy, combat and chat counters, rewritten

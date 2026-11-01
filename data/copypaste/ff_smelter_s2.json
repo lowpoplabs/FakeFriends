@@ -1,0 +1,862 @@
+{
+  "default": {
+    "position": {
+      "x": "-1796.364",
+      "y": "5.110752",
+      "z": "-997.7037"
+    },
+    "rotationdiff": "1.061783",
+    "rotationy": "148.9151"
+  },
+  "entities": [
+    {
+      "flags": {
+        "Open": true
+      },
+      "oldID": 1384292,
+      "ownerid": 0,
+      "pos": {
+        "x": "1.235015",
+        "y": "-2.322104",
+        "z": "3.116071"
+      },
+      "prefabname": "assets/prefabs/building/wall.frame.garagedoor/wall.frame.garagedoor.prefab",
+      "rot": {
+        "x": "0",
+        "y": "4.678869",
+        "z": "0"
+      },
+      "skinid": 0
+    },
+    {
+      "flags": {},
+      "grade": 2,
+      "ownerid": 0,
+      "pos": {
+        "x": "-1.662699",
+        "y": "0.6778955",
+        "z": "0.01714472"
+      },
+      "prefabname": "assets/prefabs/building core/wall/wall.prefab",
+      "rot": {
+        "x": "8.790706E-09",
+        "y": "1.537276",
+        "z": "-9.383233E-08"
+      },
+      "skinid": 0
+    },
+    {
+      "flags": {
+        "Reserved3": true,
+        "Reserved4": true
+      },
+      "IOEntity": {
+        "inputs": [
+          {
+            "connectedID": 0,
+            "connectedToSlot": 0,
+            "niceName": "[Fridge] Power In",
+            "type": 0,
+            "wireColour": 0
+          }
+        ],
+        "oldID": 1384265,
+        "outputs": []
+      },
+      "items": [],
+      "ownerid": 0,
+      "pos": {
+        "x": "-1.662739",
+        "y": "-2.222105",
+        "z": "0.01744714"
+      },
+      "prefabname": "assets/prefabs/deployable/vendingmachine/vendingmachine.deployed.prefab",
+      "rot": {
+        "x": "0.0003317053",
+        "y": "3.108073",
+        "z": "8.803909E-09"
+      },
+      "skinid": 0,
+      "vendingmachine": {
+        "isBroadcasting": true,
+        "sellOrders": [],
+        "shopName": "A Shop"
+      }
+    },
+    {
+      "flags": {},
+      "grade": 2,
+      "ownerid": 0,
+      "pos": {
+        "x": "-1.713011",
+        "y": "0.6778955",
+        "z": "1.516257"
+      },
+      "prefabname": "assets/prefabs/building core/roof/roof.prefab",
+      "rot": {
+        "x": "-3.399899E-08",
+        "y": "4.678869",
+        "z": "7.713299E-08"
+      },
+      "skinid": 0
+    },
+    {
+      "flags": {},
+      "items": [],
+      "oldID": 1385340,
+      "ownerid": 0,
+      "pos": {
+        "x": "-2.680564",
+        "y": "-2.222107",
+        "z": "1.559252"
+      },
+      "prefabname": "assets/prefabs/deployable/tier 2 workbench/workbench2.deployed.prefab",
+      "rot": {
+        "x": "-5.262369E-07",
+        "y": "1.533145",
+        "z": "1.970609E-08"
+      },
+      "skinid": 0
+    },
+    {
+      "flags": {},
+      "items": [],
+      "oldID": 1385958,
+      "ownerid": 0,
+      "pos": {
+        "x": "-0.2331419",
+        "y": "-2.222105",
+        "z": "0.6280486"
+      },
+      "prefabname": "assets/prefabs/deployable/bbq/bbq.deployed.prefab",
+      "rot": {
+        "x": "1.408972E-07",
+        "y": "4.670536",
+        "z": "-7.658608E-07"
+      },
+      "skinid": 0
+    },
+    {
+      "flags": {},
+      "ownerid": 0,
+      "pos": {
+        "x": "-1.530873",
+        "y": "-2.222106",
+        "z": "1.781009"
+      },
+      "prefabname": "assets/prefabs/deployable/sleeping bag/sleepingbag_leather_deployed.prefab",
+      "rot": {
+        "x": "-6.386975E-07",
+        "y": "3.106039",
+        "z": "-3.148415E-09"
+      },
+      "skinid": 0
+    },
+    {
+      "flags": {},
+      "grade": 2,
+      "ownerid": 0,
+      "pos": {
+        "x": "-1.662699",
+        "y": "-2.322104",
+        "z": "0.01714472"
+      },
+      "prefabname": "assets/prefabs/building core/wall.doorway/wall.doorway.prefab",
+      "rot": {
+        "x": "4.808179E-08",
+        "y": "1.537276",
+        "z": "-1.090825E-07"
+      },
+      "skinid": 0
+    },
+    {
+      "flags": {},
+      "grade": 2,
+      "ownerid": 0,
+      "pos": {
+        "x": "-1.713011",
+        "y": "-2.322104",
+        "z": "1.516257"
+      },
+      "prefabname": "assets/prefabs/building core/foundation/foundation.prefab",
+      "rot": {
+        "x": "8.742278E-08",
+        "y": "4.678869",
+        "z": "-8.742278E-08"
+      },
+      "skinid": 0
+    },
+    {
+      "flags": {},
+      "grade": 2,
+      "ownerid": 0,
+      "pos": {
+        "x": "1.33558",
+        "y": "0.6778955",
+        "z": "0.1177391"
+      },
+      "prefabname": "assets/prefabs/building core/wall/wall.prefab",
+      "rot": {
+        "x": "0",
+        "y": "1.537276",
+        "z": "0"
+      },
+      "skinid": 0
+    },
+    {
+      "flags": {},
+      "grade": 2,
+      "ownerid": 0,
+      "pos": {
+        "x": "1.285268",
+        "y": "0.6778955",
+        "z": "1.616852"
+      },
+      "prefabname": "assets/prefabs/building core/roof/roof.prefab",
+      "rot": {
+        "x": "0",
+        "y": "1.537276",
+        "z": "0"
+      },
+      "skinid": 0
+    },
+    {
+      "flags": {},
+      "items": [],
+      "oldID": 1384323,
+      "ownerid": 0,
+      "pos": {
+        "x": "2.302639",
+        "y": "-2.202108",
+        "z": "1.188187"
+      },
+      "prefabname": "assets/prefabs/deployable/locker/locker.deployed.prefab",
+      "rot": {
+        "x": "0",
+        "y": "4.678869",
+        "z": "0"
+      },
+      "skinid": 0
+    },
+    {
+      "flags": {},
+      "oldID": 1384272,
+      "ownerid": 0,
+      "pos": {
+        "x": "1.33558",
+        "y": "-2.322104",
+        "z": "0.1177391"
+      },
+      "prefabname": "assets/prefabs/building/door.hinged/door.hinged.metal.prefab",
+      "rot": {
+        "x": "0",
+        "y": "1.537276",
+        "z": "0"
+      },
+      "skinid": 0
+    },
+    {
+      "flags": {},
+      "grade": 2,
+      "ownerid": 0,
+      "pos": {
+        "x": "2.78441",
+        "y": "-2.322104",
+        "z": "1.667217"
+      },
+      "prefabname": "assets/prefabs/building core/wall/wall.prefab",
+      "rot": {
+        "x": "0",
+        "y": "-0.03352034",
+        "z": "0"
+      },
+      "skinid": 0
+    },
+    {
+      "flags": {},
+      "grade": 2,
+      "ownerid": 0,
+      "pos": {
+        "x": "1.285268",
+        "y": "-2.322104",
+        "z": "1.616852"
+      },
+      "prefabname": "assets/prefabs/building core/foundation/foundation.prefab",
+      "rot": {
+        "x": "0",
+        "y": "-0.03352034",
+        "z": "0"
+      },
+      "skinid": 0
+    },
+    {
+      "flags": {},
+      "grade": 2,
+      "ownerid": 0,
+      "pos": {
+        "x": "1.235015",
+        "y": "-2.322104",
+        "z": "3.116071"
+      },
+      "prefabname": "assets/prefabs/building core/wall.frame/wall.frame.prefab",
+      "rot": {
+        "x": "0",
+        "y": "4.678869",
+        "z": "0"
+      },
+      "skinid": 0
+    },
+    {
+      "flags": {},
+      "grade": 2,
+      "ownerid": 0,
+      "pos": {
+        "x": "-1.763263",
+        "y": "-2.322104",
+        "z": "3.015476"
+      },
+      "prefabname": "assets/prefabs/building core/wall.frame/wall.frame.prefab",
+      "rot": {
+        "x": "-4.80818E-08",
+        "y": "4.678869",
+        "z": "1.090825E-07"
+      },
+      "skinid": 0
+    },
+    {
+      "flags": {
+        "Open": true
+      },
+      "oldID": 1384276,
+      "ownerid": 0,
+      "pos": {
+        "x": "-1.763263",
+        "y": "-2.322104",
+        "z": "3.015476"
+      },
+      "prefabname": "assets/prefabs/building/wall.frame.garagedoor/wall.frame.garagedoor.prefab",
+      "rot": {
+        "x": "-8.790706E-09",
+        "y": "4.678869",
+        "z": "9.383232E-08"
+      },
+      "skinid": 0
+    },
+    {
+      "flags": {},
+      "grade": 2,
+      "ownerid": 0,
+      "pos": {
+        "x": "1.33558",
+        "y": "-2.322104",
+        "z": "0.1177391"
+      },
+      "prefabname": "assets/prefabs/building core/wall.doorway/wall.doorway.prefab",
+      "rot": {
+        "x": "0",
+        "y": "1.537276",
+        "z": "0"
+      },
+      "skinid": 0
+    },
+    {
+      "flags": {},
+      "items": [],
+      "oldID": 1384290,
+      "ownerid": 0,
+      "pos": {
+        "x": "-2.72022",
+        "y": "-0.7216582",
+        "z": "5.007275"
+      },
+      "prefabname": "assets/prefabs/deployable/large wood storage/box.wooden.large.prefab",
+      "rot": {
+        "x": "4.313399E-08",
+        "y": "4.678869",
+        "z": "1.724144E-07"
+      },
+      "skinid": 0
+    },
+    {
+      "flags": {},
+      "grade": 2,
+      "ownerid": 0,
+      "pos": {
+        "x": "-1.813522",
+        "y": "-0.8221049",
+        "z": "4.514559"
+      },
+      "prefabname": "assets/prefabs/building core/floor/floor.prefab",
+      "rot": {
+        "x": "4.313402E-08",
+        "y": "4.678869",
+        "z": "1.11132E-07"
+      },
+      "skinid": 0
+    },
+    {
+      "flags": {},
+      "grade": 2,
+      "ownerid": 0,
+      "pos": {
+        "x": "-3.312658",
+        "y": "-2.322104",
+        "z": "4.46433"
+      },
+      "prefabname": "assets/prefabs/building core/wall/wall.prefab",
+      "rot": {
+        "x": "1.882649E-07",
+        "y": "3.108073",
+        "z": "-9.135086E-09"
+      },
+      "skinid": 0
+    },
+    {
+      "flags": {},
+      "items": [],
+      "oldID": 1384302,
+      "ownerid": 0,
+      "pos": {
+        "x": "-2.720114",
+        "y": "-2.221658",
+        "z": "5.007215"
+      },
+      "prefabname": "assets/prefabs/deployable/large wood storage/box.wooden.large.prefab",
+      "rot": {
+        "x": "-2.378844E-07",
+        "y": "4.678869",
+        "z": "-1.6374E-07"
+      },
+      "skinid": 0
+    },
+    {
+      "flags": {},
+      "items": [],
+      "oldID": 1384299,
+      "ownerid": 0,
+      "pos": {
+        "x": "-0.9418447",
+        "y": "-2.221658",
+        "z": "5.066905"
+      },
+      "prefabname": "assets/prefabs/deployable/large wood storage/box.wooden.large.prefab",
+      "rot": {
+        "x": "9.658581E-08",
+        "y": "4.678869",
+        "z": "-4.21865E-07"
+      },
+      "skinid": 0
+    },
+    {
+      "flags": {},
+      "items": [],
+      "oldID": 1384288,
+      "ownerid": 0,
+      "pos": {
+        "x": "-0.9419042",
+        "y": "-0.7216582",
+        "z": "5.066798"
+      },
+      "prefabname": "assets/prefabs/deployable/large wood storage/box.wooden.large.prefab",
+      "rot": {
+        "x": "4.313399E-08",
+        "y": "4.678869",
+        "z": "1.724144E-07"
+      },
+      "skinid": 0
+    },
+    {
+      "flags": {},
+      "grade": 2,
+      "ownerid": 0,
+      "pos": {
+        "x": "-0.3143797",
+        "y": "-2.322104",
+        "z": "4.564925"
+      },
+      "prefabname": "assets/prefabs/building core/wall.half/wall.half.prefab",
+      "rot": {
+        "x": "1.111319E-07",
+        "y": "3.108073",
+        "z": "-4.313404E-08"
+      },
+      "skinid": 0
+    },
+    {
+      "flags": {},
+      "grade": 2,
+      "ownerid": 0,
+      "pos": {
+        "x": "-1.813522",
+        "y": "0.6778955",
+        "z": "4.514559"
+      },
+      "prefabname": "assets/prefabs/building core/roof/roof.prefab",
+      "rot": {
+        "x": "2.613457E-08",
+        "y": "4.678869",
+        "z": "1.496985E-07"
+      },
+      "skinid": 0
+    },
+    {
+      "flags": {},
+      "grade": 2,
+      "ownerid": 0,
+      "pos": {
+        "x": "-1.863775",
+        "y": "-2.322104",
+        "z": "6.013779"
+      },
+      "prefabname": "assets/prefabs/building core/wall/wall.prefab",
+      "rot": {
+        "x": "2.170963E-08",
+        "y": "4.678869",
+        "z": "1.724145E-07"
+      },
+      "skinid": 0
+    },
+    {
+      "flags": {},
+      "grade": 2,
+      "ownerid": 0,
+      "pos": {
+        "x": "-1.813522",
+        "y": "0.6778955",
+        "z": "4.514559"
+      },
+      "prefabname": "assets/prefabs/building core/floor/floor.prefab",
+      "rot": {
+        "x": "1.724145E-07",
+        "y": "3.108073",
+        "z": "-2.170962E-08"
+      },
+      "skinid": 0
+    },
+    {
+      "flags": {},
+      "grade": 2,
+      "ownerid": 0,
+      "pos": {
+        "x": "1.184703",
+        "y": "-2.322104",
+        "z": "4.615183"
+      },
+      "prefabname": "assets/prefabs/building core/foundation/foundation.prefab",
+      "rot": {
+        "x": "8.742277E-08",
+        "y": "-0.03352034",
+        "z": "-8.742278E-08"
+      },
+      "skinid": 0
+    },
+    {
+      "flags": {},
+      "grade": 2,
+      "ownerid": 0,
+      "pos": {
+        "x": "-3.212094",
+        "y": "-2.322104",
+        "z": "1.465999"
+      },
+      "prefabname": "assets/prefabs/building core/wall/wall.prefab",
+      "rot": {
+        "x": "8.170049E-08",
+        "y": "3.108073",
+        "z": "1.281314E-07"
+      },
+      "skinid": 0
+    },
+    {
+      "flags": {},
+      "grade": 2,
+      "ownerid": 0,
+      "pos": {
+        "x": "-1.813522",
+        "y": "-2.322104",
+        "z": "4.514559"
+      },
+      "prefabname": "assets/prefabs/building core/foundation/foundation.prefab",
+      "rot": {
+        "x": "1.748455E-07",
+        "y": "-0.03352034",
+        "z": "7.105427E-15"
+      },
+      "skinid": 0
+    },
+    {
+      "flags": {},
+      "grade": 2,
+      "ownerid": 0,
+      "pos": {
+        "x": "-1.863775",
+        "y": "0.6778955",
+        "z": "6.013779"
+      },
+      "prefabname": "assets/prefabs/building core/wall/wall.prefab",
+      "rot": {
+        "x": "-4.341924E-08",
+        "y": "4.678869",
+        "z": "-3.44829E-07"
+      },
+      "skinid": 0
+    },
+    {
+      "flags": {},
+      "items": [],
+      "oldID": 1386477,
+      "ownerid": 0,
+      "pos": {
+        "x": "-0.4722506",
+        "y": "0.7778959",
+        "z": "4.632477"
+      },
+      "prefabname": "assets/prefabs/deployable/mixingtable/mixingtable.deployed.prefab",
+      "rot": {
+        "x": "-3.727541E-08",
+        "y": "4.676822",
+        "z": "7.530236E-07"
+      },
+      "skinid": 0
+    },
+    {
+      "flags": {},
+      "items": [],
+      "oldID": 1384296,
+      "ownerid": 0,
+      "pos": {
+        "x": "0.2758706",
+        "y": "-2.221658",
+        "z": "5.107832"
+      },
+      "prefabname": "assets/prefabs/deployable/large wood storage/box.wooden.large.prefab",
+      "rot": {
+        "x": "-8.742276E-08",
+        "y": "4.678869",
+        "z": "6.333197E-08"
+      },
+      "skinid": 0
+    },
+    {
+      "flags": {},
+      "items": [],
+      "oldID": 1384306,
+      "ownerid": 0,
+      "pos": {
+        "x": "0.2759772",
+        "y": "-0.7214293",
+        "z": "5.107772"
+      },
+      "prefabname": "assets/prefabs/deployable/large wood storage/box.wooden.large.prefab",
+      "rot": {
+        "x": "4.610884E-07",
+        "y": "1.537276",
+        "z": "-7.256543E-08"
+      },
+      "skinid": 0
+    },
+    {
+      "flags": {},
+      "grade": 2,
+      "ownerid": 0,
+      "pos": {
+        "x": "-0.3143797",
+        "y": "-0.8221049",
+        "z": "4.564925"
+      },
+      "prefabname": "assets/prefabs/building core/floor.triangle/floor.triangle.prefab",
+      "rot": {
+        "x": "-4.313408E-08",
+        "y": "1.537276",
+        "z": "-1.111319E-07"
+      },
+      "skinid": 0
+    },
+    {
+      "flags": {},
+      "grade": 2,
+      "ownerid": 0,
+      "pos": {
+        "x": "1.134451",
+        "y": "0.6778955",
+        "z": "6.114403"
+      },
+      "prefabname": "assets/prefabs/building core/wall/wall.prefab",
+      "rot": {
+        "x": "-8.271029E-08",
+        "y": "4.67887",
+        "z": "-3.295788E-07"
+      },
+      "skinid": 0
+    },
+    {
+      "flags": {},
+      "grade": 2,
+      "ownerid": 0,
+      "pos": {
+        "x": "-0.3143797",
+        "y": "-0.8221049",
+        "z": "4.564925"
+      },
+      "prefabname": "assets/prefabs/building core/wall.half/wall.half.prefab",
+      "rot": {
+        "x": "7.256544E-08",
+        "y": "3.108072",
+        "z": "-6.013352E-08"
+      },
+      "skinid": 0
+    },
+    {
+      "flags": {},
+      "grade": 2,
+      "ownerid": 0,
+      "pos": {
+        "x": "1.184703",
+        "y": "0.6778955",
+        "z": "4.615183"
+      },
+      "prefabname": "assets/prefabs/building core/floor/floor.prefab",
+      "rot": {
+        "x": "-2.17096E-08",
+        "y": "1.537277",
+        "z": "-1.724145E-07"
+      },
+      "skinid": 0
+    },
+    {
+      "flags": {},
+      "grade": 2,
+      "ownerid": 0,
+      "pos": {
+        "x": "1.134451",
+        "y": "-2.322104",
+        "z": "6.114403"
+      },
+      "prefabname": "assets/prefabs/building core/wall/wall.prefab",
+      "rot": {
+        "x": "6.979145E-08",
+        "y": "4.678869",
+        "z": "6.333198E-08"
+      },
+      "skinid": 0
+    },
+    {
+      "flags": {},
+      "items": [],
+      "oldID": 1416125,
+      "ownerid": 0,
+      "pos": {
+        "x": "2.150995",
+        "y": "-2.223037",
+        "z": "2.594271"
+      },
+      "prefabname": "assets/prefabs/deployable/furnace/furnace.prefab",
+      "rot": {
+        "x": "0",
+        "y": "4.678868",
+        "z": "0"
+      },
+      "skinid": 0
+    },
+    {
+      "flags": {},
+      "grade": 2,
+      "ownerid": 0,
+      "pos": {
+        "x": "2.683846",
+        "y": "-2.322104",
+        "z": "4.665549"
+      },
+      "prefabname": "assets/prefabs/building core/wall/wall.prefab",
+      "rot": {
+        "x": "-1.111319E-07",
+        "y": "-0.03352034",
+        "z": "4.313405E-08"
+      },
+      "skinid": 0
+    },
+    {
+      "flags": {},
+      "grade": 2,
+      "ownerid": 0,
+      "pos": {
+        "x": "1.184703",
+        "y": "0.6778955",
+        "z": "4.615183"
+      },
+      "prefabname": "assets/prefabs/building core/roof/roof.prefab",
+      "rot": {
+        "x": "-6.013352E-08",
+        "y": "1.537276",
+        "z": "-7.256546E-08"
+      },
+      "skinid": 0
+    },
+    {
+      "flags": {},
+      "items": [
+        {
+          "amount": 1140,
+          "blueprintAmount": 1140,
+          "blueprintTarget": 0,
+          "condition": "0",
+          "dataFloat": 0.0,
+          "dataInt": 0,
+          "fuel": 10.0,
+          "id": -151838493,
+          "maxCondition": "0",
+          "position": 0,
+          "skinid": 0
+        },
+        {
+          "amount": 376,
+          "blueprintAmount": 376,
+          "blueprintTarget": 0,
+          "condition": "0",
+          "dataFloat": 0.0,
+          "dataInt": 0,
+          "fuel": 0.0,
+          "id": 69511070,
+          "maxCondition": "0",
+          "position": 1,
+          "skinid": 0
+        },
+        {
+          "amount": 989,
+          "blueprintAmount": 989,
+          "blueprintTarget": 0,
+          "condition": "0",
+          "dataFloat": 0.0,
+          "dataInt": 0,
+          "fuel": 0.0,
+          "id": -2099697608,
+          "maxCondition": "0",
+          "position": 2,
+          "skinid": 0
+        }
+      ],
+      "oldID": 1384329,
+      "ownerid": 0,
+      "pos": {
+        "x": "1.985554",
+        "y": "-2.220615",
+        "z": "5.603227"
+      },
+      "prefabname": "assets/prefabs/deployable/tool cupboard/cupboard.tool.deployed.prefab",
+      "rot": {
+        "x": "6.333198E-08",
+        "y": "3.108073",
+        "z": "-6.979144E-08"
+      },
+      "skinid": 0
+    }
+  ],
+  "protocol": {
+    "items": 2,
+    "version": {
+      "Major": 4,
+      "Minor": 2,
+      "Patch": 8
+    }
+  }
+}

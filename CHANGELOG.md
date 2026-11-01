@@ -1,7 +1,18 @@
 # Changelog
 
-## [Unreleased]
+## [0.21.5] — 2026-11-01 — the default bases ship with the release
 
+A second server installed the plugin and CopyPaste, and no group ever built or gathered:
+the economy tick returns early for a group with no base, and a base needs a captured
+stage blueprint per persona, which until now lived only on the server they were captured
+on. The release never carried them.
+
+- **Default bases bundled.** `data/FakeFriends/bases.json` (the catalogue) and the
+  eighteen captures `data/copypaste/ff_<persona>_s{1,2,3}.json` for all six personas
+  ship in the zip; drop the `data` folder into `oxide/` and groups build on their first
+  productive session without an admin capturing anything. `ff.base.capture` still
+  overrides any stage. The captures carry no owner (`ownerid` 0); pasted entities are
+  stamped with the group's owner id at paste time, as before.
 - **`integrations/Apply-HudPatch.ps1`**: applies the Hud patch without git or `patch`
   (plain Windows PowerShell 5.1; exact-match edits, line endings and BOM kept, original
   saved as `Hud.cs.bak`, safe to re-run). `integrations/README.md` now gives the
