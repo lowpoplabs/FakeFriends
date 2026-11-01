@@ -39,4 +39,16 @@ git apply C:\path	o\FakeFriends-RustPlugin\integrations\Hud.ff.patch
 `--check` only reports whether every hunk fits; the second line writes the file. On
 bash the classic `patch -p1 < Hud.ff.patch` works too. If a hunk fails on a newer Hud,
 the three edits are small enough to redo by hand from the patch text.
+
+**Without git.** Windows has no built-in tool that applies a diff, so
+`Apply-HudPatch.ps1` makes the same three edits itself. It needs only Windows
+PowerShell 5.1 (every Windows 10/11 install has it), keeps the file's line endings and
+BOM, saves the original as `Hud.cs.bak`, refuses to write unless every edit matches
+exactly once, and does nothing to a file that is already patched:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\Apply-HudPatch.ps1 -Path C:\path	o\Hud.cs
+```
+
+Then copy the patched `Hud.cs` into `oxide\plugins`; Oxide recompiles it on the spot.
 The HUD runs unchanged without FakeFriends loaded (the reference is null, the count adds 0).

@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased]
+
+- **`integrations/Apply-HudPatch.ps1`**: applies the Hud patch without git or `patch`
+  (plain Windows PowerShell 5.1; exact-match edits, line endings and BOM kept, original
+  saved as `Hud.cs.bak`, safe to re-run). `integrations/README.md` now gives the
+  `git apply` form for PowerShell users with git, and the script for those without.
+
 ## [0.21.4] — 2026-10-19 — presence API: residents count on a server HUD
 
 A server HUD (ahigao's Hud) counts "online" from `BasePlayer.activePlayerList`, which the

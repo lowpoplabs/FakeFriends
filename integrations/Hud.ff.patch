@@ -4,7 +4,7 @@
      [PluginReference("ImageLibrary")]
      private Plugin _imageLibrary;
  
-+    // FakeFriends (LowPopLabs) integration — see integrations/Hud.ff.patch in the
++    // FakeFriends (LowPopLabs) integration - see integrations/Hud.ff.patch in the
 +    // FakeFriends repo. Bot residents never join BasePlayer.activePlayerList, so the
 +    // Online count asks the plugin how many are up; offline residents are ordinary
 +    // sleepers and already count in the Sleep number.
