@@ -10,7 +10,7 @@ using UnityEngine.AI;
 
 namespace Oxide.Plugins
 {
-    [Info("Fake Friends", "LowPopLabs", "0.21.5")]
+    [Info("Fake Friends", "LowPopLabs", "0.21.6")]
     [Description("Persistent, player-like NPC residents for low-pop servers: recurring characters with personas, play schedules, sleeper bodies, home regions, and real deaths. Friendship not included.")]
     public class FakeFriends : RustPlugin
     {
@@ -4451,8 +4451,7 @@ namespace Oxide.Plugins
 
         private static bool NavSampleTyped(Vector3 pos, out NavMeshHit hit, float maxDistance, NavMeshQueryFilter filter)
         {
-            if (ConVar.AI.useUnityNavmesh) return NavMesh.SamplePosition(pos, out hit, maxDistance, filter);
-            return NavSample(pos, out hit, maxDistance);
+            return NavSample(pos, out hit, maxDistance); // RustNav is one untyped surface — the filter is ignored
         }
 
         private Rust.Ai.Gen2.RustNavMeshPath _navPath; // reused — CalculatePath overwrites it
@@ -5887,22 +5886,12 @@ namespace Oxide.Plugins
         // off-monument terrain ('Animal' on the live server — never hardcode; the Humanoid
         // bake exists only inside monuments). Probed once per session at the first
         // spawn site; hostiles are off-monument by design so the cache is safe.
-        private static int _terrainAgentTypeId = int.MinValue;
-        private static bool _terrainAgentTypeProbed;
-
+        // Dec 2026: Facepunch removed the Unity navmesh outright (-useOldNavmesh and
+        // ai.useUnityNavmesh are gone). RustNav is one untyped surface, so there is no
+        // agent type to probe — int.MinValue = "untyped", which every caller already handles.
         public static int TerrainAgentTypeId(Vector3 near)
         {
-            if (_terrainAgentTypeProbed) return _terrainAgentTypeId;
-            _terrainAgentTypeProbed = true;
-            if (!ConVar.AI.useUnityNavmesh) return _terrainAgentTypeId; // RustNav: one untyped surface (NavSampleTyped ignores the filter)
-            for (var i = 0; i < NavMesh.GetSettingsCount(); i++)
-            {
-                var s = NavMesh.GetSettingsByIndex(i);
-                var filter = new NavMeshQueryFilter { agentTypeID = s.agentTypeID, areaMask = NavMesh.AllAreas };
-                NavMeshHit hit;
-                if (NavSampleTyped(near, out hit, 6f, filter)) { _terrainAgentTypeId = s.agentTypeID; break; }
-            }
-            return _terrainAgentTypeId;
+            return int.MinValue;
         }
 
         public class HostileNpc : ScientistNPC
@@ -6442,7 +6431,7 @@ namespace Oxide.Plugins
                 NavMeshHit snap;
                 if (NavSample(body.transform.position, out snap, 6f))
                     body.transform.position = snap.position;
-                if (ConVar.AI.useUnityNavmesh) _agent.enabled = true; // RustNav drives RustNavMeshAgent directly; an enabled Unity agent with no Unity mesh just logs errors
+                // _agent stays disabled: RustNav drives RustNavMeshAgent directly; an enabled Unity agent with no Unity mesh just logs errors
                 Nav.Init(body, rustAgent);
                 Nav.MaxWaterDepth = 0.5f; // 5A2 water policy
                 Nav.SetNavMeshEnabled(true);
@@ -7900,7 +7889,7 @@ namespace Oxide.Plugins
                 NavMeshHit snap;
                 if (NavSample(body.transform.position, out snap, 6f))
                     body.transform.position = snap.position;
-                if (ConVar.AI.useUnityNavmesh) _agent.enabled = true; // RustNav drives RustNavMeshAgent directly; an enabled Unity agent with no Unity mesh just logs errors
+                // _agent stays disabled: RustNav drives RustNavMeshAgent directly; an enabled Unity agent with no Unity mesh just logs errors
                 var rustAgent = gameObject.GetComponent<Rust.Ai.Gen2.RustNavMeshAgent>();
                 if (rustAgent == null) rustAgent = gameObject.AddComponent<Rust.Ai.Gen2.RustNavMeshAgent>();
                 Nav = gameObject.GetComponent<BaseNavigator>();
@@ -10917,10 +10906,9 @@ namespace Oxide.Plugins
         // The flag persists in the door's save data; OnDoorToggled re-applies the aperture
         // flags (deferred while a navmesh save is in flight — gate probe 2026-10-02). Player
         // doors are never touched, so residents cannot route through someone else's base.
-        // No-op under -useOldNavmesh (the Unity bake has no door apertures).
         private static bool MarkBotDoor(Door d)
         {
-            if (d == null || d.IsDestroyed || ConVar.AI.useUnityNavmesh || d.canNpcOpen) return false;
+            if (d == null || d.IsDestroyed || d.canNpcOpen) return false;
             d.canNpcOpen = true;
             Rust.Ai.Gen2.Nav.RustNavDoorGates.OnDoorToggled(d);
             return true;
@@ -10942,7 +10930,6 @@ namespace Oxide.Plugins
         // proof that the mesh agrees — the gate probe's line, permanently.
         private void EnforceDoorNav()
         {
-            if (ConVar.AI.useUnityNavmesh) return;
             var n = 0;
             foreach (var ent in BaseNetworkable.serverEntities)
             {
@@ -10984,7 +10971,7 @@ namespace Oxide.Plugins
             if (b == null) { arg.ReplyWith($"{rec.Identity.Name} has no base."); return; }
             var nav = Rust.Ai.Gen2.Nav.RustNavigation.Instance;
             var sb = new StringBuilder();
-            sb.AppendLine($"{rec.Identity.Name}: stage {b.Stage} base at {b.Origin.V:F1} — mesh {(ConVar.AI.useUnityNavmesh ? "Unity (-useOldNavmesh)" : "RustNav")}, built {(nav != null && nav.IsDefaultNavmeshBuilt())}, save in flight {(nav != null && nav.IsNavmeshSaveInFlight)}");
+            sb.AppendLine($"{rec.Identity.Name}: stage {b.Stage} base at {b.Origin.V:F1} — mesh RustNav, built {(nav != null && nav.IsDefaultNavmeshBuilt())}, save in flight {(nav != null && nav.IsNavmeshSaveInFlight)}");
             _doorSweep.Clear();
             Vis.Entities(b.Origin.V, 40f, _doorSweep);
             var n = 0;
@@ -11028,7 +11015,7 @@ namespace Oxide.Plugins
         {
             BotRecord holder;
             var b = GetGroupBase(rec.Identity.GroupId, out holder);
-            if (b == null || ConVar.AI.useUnityNavmesh) { CountWalkFallback(b == null ? "noBase" : "unityMesh"); return false; }
+            if (b == null) { CountWalkFallback("noBase"); return false; }
             // IN-4.2 — a danger animal at the door: no choreography, the bear would walk
             // in behind him. Hop (the door never opens).
             if (NearestDangerAnimal(bot.transform.position, 6f) != null) { CountWalkFallback("beastAtDoor"); DLog($"[walk] {rec.Identity.Name}: something with teeth is at the door — hopping"); return false; }
@@ -11074,7 +11061,7 @@ namespace Oxide.Plugins
         {
             BotRecord holder;
             var b = GetGroupBase(rec.Identity.GroupId, out holder);
-            if (b == null || ConVar.AI.useUnityNavmesh || rec.State.HomePos == null) { CountWalkFallback("noPathOut"); return false; }
+            if (b == null || rec.State.HomePos == null) { CountWalkFallback("noPathOut"); return false; }
             var home = rec.State.HomePos.V;
             if (!PlanPathTo(bot, ws, home, true))
             {
@@ -11326,7 +11313,6 @@ namespace Oxide.Plugins
             why = null;
             BotRecord rec;
             if (!_bots.TryGetValue(botId, out rec) || rec.State.HomePos == null) { why = "noBase"; return Vector3.zero; }
-            if (ConVar.AI.useUnityNavmesh) { why = "unityMesh"; return Vector3.zero; }
             BotRecord holder;
             if (GetGroupBase(rec.Identity.GroupId, out holder) == null) { why = "noBase"; return Vector3.zero; }
             if (NearestDangerAnimal(bodyPos, 6f) != null) { why = "beastAtDoor"; return Vector3.zero; } // IN-4.2
@@ -11362,7 +11348,7 @@ namespace Oxide.Plugins
         // here if the bot never ticked this load (fresh session after a reload).
         private bool TryWalkOutOnWake(BotRecord rec, BasePlayer bot)
         {
-            if (rec.State.HomePos == null || ConVar.AI.useUnityNavmesh) return false;
+            if (rec.State.HomePos == null) return false;
             if (FlatDistance(bot.transform.position, rec.State.HomePos.V) > 15f) return false; // not actually at home — the hop re-anchors him
             WanderState ws;
             if (!_wander.TryGetValue(rec.Identity.BotId, out ws))

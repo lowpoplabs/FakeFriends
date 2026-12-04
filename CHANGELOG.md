@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.21.6] — 2026-12-04 — December 2026 Rust build: the Unity navmesh is gone
+
+Facepunch's December update removed the old Unity navmesh for good (`-useOldNavmesh` and
+the `ai.useUnityNavmesh` convar no longer exist; RustNav is the only mesh), and the plugin
+stopped compiling: `'AI' does not contain a definition for 'useUnityNavmesh'`.
+
+- **Every read of `ConVar.AI.useUnityNavmesh` removed** (eleven sites) and the Unity-mesh
+  branches behind them dropped: `NavSampleTyped` always samples RustNav,
+  `TerrainAgentTypeId` no longer probes Unity agent types, the hostile and runner drivers
+  never enable their Unity agent, and the door-nav and interior-walk paths lose their
+  Unity guards. The `unityMesh` fallback reason no longer appears in `metrics.interior`.
+- No behaviour change on a server that was already on RustNav (the default since October).
+- Nothing else in the plugin needed changing to compile against the new assemblies.
+
 ## [0.21.5] — 2026-11-01 — the default bases ship with the release
 
 A second server installed the plugin and CopyPaste, and no group ever built or gathered:
