@@ -10,7 +10,7 @@ using UnityEngine.AI;
 
 namespace Oxide.Plugins
 {
-    [Info("Fake Friends", "LowPopLabs", "0.21.6")]
+    [Info("Fake Friends", "LowPopLabs", "0.21.7")]
     [Description("Persistent, player-like NPC residents for low-pop servers: recurring characters with personas, play schedules, sleeper bodies, home regions, and real deaths. Friendship not included.")]
     public class FakeFriends : RustPlugin
     {
@@ -1469,7 +1469,7 @@ namespace Oxide.Plugins
                 // (the cornered-retreat lesson).
                 var toFlat = new Vector3(home.x - bot.transform.position.x, 0f, home.z - bot.transform.position.z);
                 var d = toFlat.magnitude;
-                if (d > 0.01f) MoveBotStep(bot, bot.transform.position + toFlat * (ws.Speed * WanderTickSeconds / d), toFlat);
+                if (d > 0.01f) MoveBotStep(bot, bot.transform.position + toFlat * (ws.Speed * _wanderDt / d), toFlat);
             }
         }
 
@@ -3926,6 +3926,9 @@ namespace Oxide.Plugins
 
         private const float WanderTickSeconds = 0.1f; // 10Hz — matches player-tick smoothness for observers
         private Oxide.Plugins.Timer _wanderTimer;
+        private const float WanderMaxStepSeconds = 0.25f; // longest stretch one tick may cover
+        private float _lastWanderAt;                       // realtime of the previous WanderTick
+        private float _wanderDt = WanderTickSeconds;       // seconds this tick covers — every resident step scales by it
         private static int _groundMask = -1;
 
         private static int _roofMask = -1;
@@ -4108,8 +4111,14 @@ namespace Oxide.Plugins
 
         private void WanderTick()
         {
-            if (_live.Count == 0) return;
             var now = Time.realtimeSinceStartup;
+            // v0.21.7: step by REAL elapsed time, not a fixed 0.1 s per callback. Oxide replays
+            // missed ticks one per frame after a stall (bots lurched metres in a blink on a
+            // hitchy server), and any host whose timer fires faster than 10 Hz sped every
+            // resident up by the same factor. The cap keeps one long stall from becoming a jump.
+            _wanderDt = _lastWanderAt <= 0f ? WanderTickSeconds : Mathf.Clamp(now - _lastWanderAt, 0f, WanderMaxStepSeconds);
+            _lastWanderAt = now;
+            if (_live.Count == 0) return;
             // Iterate the (small) live set, not all records — this runs at 10Hz.
             // Snapshot ids so re-entrant UnlinkLive can't mutate mid-iteration.
             _wanderIds.Clear();
@@ -4380,7 +4389,7 @@ namespace Oxide.Plugins
                     }
                     if (ws.AwareCap > 0f) speed = Mathf.Min(speed, ws.AwareCap);
                 }
-                var step = speed * WanderTickSeconds;
+                var step = speed * _wanderDt;
                 var dist = toFlat.magnitude; // hottest loop: one sqrt, reused below
                 if (dist <= step)
                 {
@@ -13566,7 +13575,7 @@ namespace Oxide.Plugins
                 var d = toFlat.magnitude;
                 if (d > 0.01f)
                 {
-                    var step = ws.Speed * WanderTickSeconds;
+                    var step = ws.Speed * _wanderDt;
                     MoveBotStep(bot, bot.transform.position + toFlat * (step / d), toFlat);
                 }
                 return;
@@ -13795,7 +13804,7 @@ namespace Oxide.Plugins
             if (fromHome.sqrMagnitude > 0.01f) dir = (dir + fromHome.normalized * 0.5f).normalized;
             var goal = bot.transform.position + dir * 60f;
             if (!PlanPathTo(bot, ws, goal))
-                MoveBotStep(bot, bot.transform.position + dir * (ws.Speed * WanderTickSeconds), dir);
+                MoveBotStep(bot, bot.transform.position + dir * (ws.Speed * _wanderDt), dir);
         }
 
         private static string ThreatName(BaseEntity e)
@@ -14173,7 +14182,7 @@ namespace Oxide.Plugins
                     // no navmesh path — beeline so a cornered bot still bolts for home
                     var toFlat = new Vector3(home.x - bot.transform.position.x, 0f, home.z - bot.transform.position.z);
                     var d = toFlat.magnitude;
-                    if (d > 0.01f) MoveBotStep(bot, bot.transform.position + toFlat * (ws.Speed * WanderTickSeconds / d), toFlat);
+                    if (d > 0.01f) MoveBotStep(bot, bot.transform.position + toFlat * (ws.Speed * _wanderDt / d), toFlat);
                 }
                 return;
             }

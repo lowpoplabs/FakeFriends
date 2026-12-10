@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.21.7] — 2026-12-10 — residents step by real time
+
+A second server reported residents moving far too fast, "almost teleporting". Resident
+walking moved a fixed 0.1 s of distance every time its timer fired and never measured how
+much time had really passed.
+
+- **Resident steps now scale by real elapsed time** since the previous tick (capped at
+  0.25 s), in the main walk and the four beeline fallbacks (visit home leg, hunt pursuit,
+  flee leg, cornered retreat). Speed no longer depends on how often the host fires the
+  timer.
+- **No more catch-up lurch.** After a server stall Oxide replays the missed ticks one per
+  frame; each replay used to move a full step, so a one-second hitch became metres of
+  travel in a blink. The replays now cover only the frame time they really span.
+- Hostiles and monument runners were never affected (their pump already used real time).
+- No config change. On a server that ticks cleanly at 10 Hz nothing looks different.
+
 ## [0.21.6] — 2026-12-04 — December 2026 Rust build: the Unity navmesh is gone
 
 Facepunch's December update removed the old Unity navmesh for good (`-useOldNavmesh` and
